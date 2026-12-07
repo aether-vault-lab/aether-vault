@@ -1,0 +1,36 @@
+# Data and outputs (fetched or generated locally; never committed)
+history/*
+!history/pins/
+!history/snapshots/
+history/pins/*
+!history/pins/walkforward_20261206/
+results/*
+!results/v5/
+results/v5/*
+!results/v5/walkforward_schedules.csv
+store/
+logs/
+runs/
+*.parquet
+
+# Private / personal (must never be committed)
+portfolio/
+!examples/portfolio/
+config/
+*.key
+.alert_sender_key
+.env
+.env.*
+*secret*
+*secrets*
+*.pem
+sent_alerts*
+old-chats/
+CHANGELOG.md*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv*/
+.pytest_cache/

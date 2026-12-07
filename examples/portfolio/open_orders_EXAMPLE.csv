@@ -1,0 +1,4 @@
+# EXAMPLE DATA - fictional, not real orders
+order_id,product_id,side,order_type,status,base_size,limit_price,reserved_usd,created_at
+example-order-0001,BTC-USD,BUY,LIMIT,OPEN,0.02000000,60000.00,1200.00,2026-01-10T09:00:00Z
+example-order-0002,SOL-USD,BUY,LIMIT,OPEN,10.00000000,90.00,900.00,2026-01-10T09:05:00Z

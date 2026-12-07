@@ -1,0 +1,4 @@
+# EXAMPLE DATA - fictional, not real positions
+asset,staked_qty,liquid_qty,unbonding_days,apy
+ETH,3.00000000,0.00000000,7,0.030
+SOL,40.00000000,0.00000000,3,0.065

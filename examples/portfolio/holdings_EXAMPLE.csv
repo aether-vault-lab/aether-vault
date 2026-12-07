@@ -1,0 +1,7 @@
+# EXAMPLE DATA - fictional, not real holdings
+asset,quantity,staked,cost_basis_usd,acquired_date,source
+USD,5000.00,no,,2026-01-05,example
+BTC,0.25000000,no,15000.00,2025-03-10,example
+ETH,3.00000000,yes,7500.00,2025-06-01,example
+SOL,40.00000000,yes,4000.00,2025-08-15,example
+LINK,100.00000000,no,1400.00,2025-10-02,example
