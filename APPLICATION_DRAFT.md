@@ -15,30 +15,33 @@ or Ultra duration is published. The form has no essay field, so the repo's READM
 
 ## Project summary (for the README or any follow-up; under 300 words)
 
-I'm building **Aether Vault**, a recommend-only crypto research system built and run by a team of Grok Bot agents:
-a Coordinator, Quant, Researcher, Data Engineer, Strategist, Auditor, Tax & Risk, Narrative Analyst and Portfolio
-Manager. Each agent has one job, no agent grades its own work, and I approve every run and every change.
+I'm building **Aether Vault**, an AI portfolio desk you can talk to, run by a team of about nine specialized
+Grok Bot agents, including a Coordinator, a Quant and an Auditor with veto. After nearly a year of
+development, it is now running live, and I approve every run and every change.
 
-It asks honestly whether a rules-based strategy can beat simply holding Bitcoin after costs, so the process is
-built around scientific discipline:
+**What runs today:**
+- an hourly live monitor on real hourly market data covering hundreds of tokens;
+- daily advisory reports and weekly scorecards;
+- a read-only portfolio connection for holdings-aware, recommend-only advice;
+- a walk-forward research engine on real historical data from 2018 to 2026;
+- timestamped, hashed logging of crypto influencer calls and a daily 60-wallet Hyperliquid whale and
+  top-trader watch (weight 0 until proven);
+- narrative, news and sentiment tracking;
+- plain-language Q&A, any time, grounded in the model's data and audit trail.
 
-- plans are pre-registered and hashed before a run;
-- code and data are frozen and pinned by sha256;
-- an independent Auditor signs off and can veto;
-- walk-forward testing re-picks settings each quarter using only past data;
-- every variant tried is counted, raising the luck bar;
-- leads over Bitcoin must clear a deflated Sharpe, a Sharpe bar and a bootstrap test.
+No single person could watch all of that hourly, with an Auditor checking every claim.
 
-The latest version, v17, returned +1,297% against +770% for holding BTC over April 2018 to November 2026,
-before tax, with a smaller drawdown. It still **failed all three luck tests**, so we label it "not a pass" and track it
-forward on paper. Next is a blended ensemble, where new factors (macro, sentiment, whale flows, influencer calls) start at zero
-weight until they earn a place, plus weekly scorecards and quarterly paper-only refits.
+Discipline first: pre-registered, hashed plans, frozen code and data, an Auditor who can veto. The latest version, v17, returned +1,297% against +770% for holding BTC (April 2018 to November
+2026, pre-tax), but it **failed all three luck tests**, so it is tracked on paper as "not a pass".
 
-Aether Vault is a multi-agent Grok Bot workflow, not an app built on the xAI API. The limit is agent
-capacity: every idea needs a pre-registration, an audit, a run and a review, and about 47,000 variants have already
-been tried. More Grok capacity would let the team run more research, auditing and data work in parallel without
-skipping the review steps that keep results honest. I'd also share feedback on running long multi-agent
-research workflows with Grok Bot.
+**Roadmap (planned):** bring-your-own-portfolio with tax-aware advice; owner-approved automated execution
+with per-trade limits, a kill switch and a full audit trail; a public signal layer with a
+hash-timestamped track record; Grok API integration for runtime drift monitoring, hypothesis generation,
+real-time X sentiment and post-mortems; accuracy-scored influencer and wallet leaderboards.
+
+It is a multi-agent Grok Bot workflow, not an app built on the xAI API. I use up my current weekly
+allocation in a few days, especially during development and testing. Ultra would let the agents run
+continuous research, auditing and monitoring without rationing.
 
 Research only, not financial advice.
 

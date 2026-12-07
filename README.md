@@ -1,36 +1,72 @@
 # Aether Vault
 
-**A recommend-only crypto research system, built and run by a team of Grok Bot agents, with a written
-pre-registration, frozen code, independent auditor sign-off and walk-forward testing.**
+### An AI portfolio desk you can talk to, run by a team of Grok Bot agents that never stop watching the market.
+
+**Imagine a hedge-fund research desk that works around the clock, has a skeptic in the room for every
+claim, and answers your questions in plain English.** That is what Aether Vault is being built to be.
+A team of about nine specialized Grok Bot agents watches hundreds of tokens every hour, tracks top
+traders' wallets and crypto influencers, reads the news and sentiment, has its past calls graded against BTC and cash, and
+turns all of it into holdings-aware recommendations for its owner. **It has been in development for
+nearly a year and is now running live.** It is recommend-only today. The roadmap below takes it to
+bring-your-own-portfolio, owner-approved automated execution, and a public, tamper-evident signal
+layer.
 
 > **Research only. Not financial advice.** Aether Vault produces recommendations and research. It never
-> places trades and never connects to an exchange with trading permissions. Backtest results are
-> historical simulations, not a promise of future returns. See [Disclaimer](#disclaimer).
+> places trades and has no trading permissions on any exchange. Backtest results are historical
+> simulations, not a promise of future returns. See [Disclaimer](#disclaimer).
 
-> **Honest framing.** Aether Vault is a multi-agent research workflow. A team of Grok Bot agents plans,
-> codes, tests, audits and writes up the work, and a human owner approves every run and every change.
-> It is **not** an application built on the xAI API: no code in this repository calls the Grok API.
+> **How it is built.** Aether Vault is a multi-agent Grok Bot workflow. A team of Grok Bot agents plans,
+> codes, tests, audits, monitors and writes up the work, and a human owner approves every run and every
+> change. It does **not** call the xAI API today. Connecting to the Grok API is a [roadmap](#roadmap) item.
 
 ---
 
-## What it is
+## An AI portfolio desk you can talk to
 
-Aether Vault tries to answer one question honestly: **can a rules-based crypto strategy beat simply
-holding Bitcoin, after costs and taxes, without fooling itself?**
+The owner doesn't just receive alerts and reports. **They can talk to the team in plain language, any
+time of day**: about their portfolio, a token, a signal, a data source, or why a recommendation says
+"hold". The answers come from the model's data and its audit trail, not from guesswork. That is like
+having a personal portfolio manager and analyst desk on call, and every answer can be traced back to a
+pinned data file, a logged call or an Auditor review.
 
-It has two decision layers:
-1. **BTC cycle layer.** Top and bottom scores built from on-chain valuation (MVRV, MVRV-Z, Puell),
-   technical measures (Mayer multiple, Pi-Cycle, 200-week average), sentiment (Fear & Greed), funding
-   and halving timing. It scales out near tops and back in near bottoms.
-2. **Alt opportunity / rotation layer.** Looks for emerging leaders against BTC, with strict liquidity
-   rules, delisted coins included to reduce survivorship bias, and caps on how often it trades.
+---
 
-Every decision uses only data that was available on that day. Most days there is no trade, and every
-trade has a written reason.
+## What runs today
 
-## Multi-agent architecture
+Everything in this section is operating now in the private live system. The self-improvement loop is the
+one exception: its schedule is pre-registered, and its first quarterly run is planned for early January
+2027. Everything else that is planned appears only in the [Roadmap](#roadmap).
 
-Each agent has one job, and no agent grades its own work.
+| Capability | What it does today |
+|---|---|
+| 🤖 **A team of ~9 specialized Grok Bot agents** | Coordinator, Quant, Researcher, Data Engineer, Auditor (with a veto), Portfolio Strategist, Tax & Risk Officer, Narrative Analyst and Portfolio Manager. They coordinate around the clock, each has one job, and no agent grades its own work |
+| 💬 **Conversational portfolio desk** | The owner asks plain-language questions any time and gets answers grounded in the model's data and audit trail |
+| ⏱️ **Hourly live monitor on real hourly market data** | Every hour it pulls real hourly candles from public exchange APIs for hundreds of Coinbase-listed tokens, scores them, and writes an hourly card with buy, sell and watch alerts |
+| 📬 **Daily advisory reports and weekly scorecards** | A daily advisory report and a weekly scorecard (graded calls vs BTC and cash) go to the owner |
+| 🔗 **Read-only connection to the owner's exchange portfolio** | A read-only holdings snapshot makes recommendations holdings-aware (what is held, staked, or already committed to open orders). Recommend-only: it never places, cancels or changes orders and never moves funds |
+| 🧪 **Walk-forward research engine on real historical data, 2018–2026** | Settings are re-picked each quarter using only earlier data and stitched into one out-of-sample path, with pre-registration, frozen code and Auditor sign-off |
+| 🗣️ **Influencer-call logging** | Timestamped, hashed logging of key crypto influencer posts, so each call can be scored later for accuracy. **Weight 0 until proven** |
+| 🐋 **Daily Hyperliquid whale and top-trader watch** | A pre-registered watch list of 60 wallets (30 selected top traders and 30 controls), logging positions and fills from public endpoints. **Weight 0 until proven** |
+| 📰 **Narrative, news and sentiment tracking** | An append-only, timestamped narrative log of news and sentiment calls, with a sha256 manifest for tamper evidence, scored later by the Quant, never by the Analyst |
+| 🔁 **Self-improvement loop (pre-registered plan)** | Daily data refresh, weekly scorecard, monthly health check, quarterly paper-only refit, yearly review, with defined first runs |
+| 📊 **Honest v17 result** | +1,297% vs BTC +770% (Apr 2018 – Nov 2026, pre-tax). **Failed all three luck tests**, so it is tracked forward on paper as a failed candidate ([details](#honest-results-v17-walk-forward-2018-04-01--2026-11-28)) |
+
+**Real data, not synthetic.** The live system runs on **real hourly market data**, and the v17 backtest
+runs on **real historical market data from 2018 to 2026**. The synthetic data in this repository is
+**only a test fixture**, so the public tests can run without redistributing licensed market data.
+
+### What no single human could do
+
+- Watch **hundreds of tokens every hour**, around the clock, and notice the few setups that matter.
+- Follow **dozens of whale and top-trader wallets** and log every position change and fill.
+- Capture **influencer calls as they are first seen**, timestamped and hashed, so nobody can rewrite
+  history later.
+- Track **news and sentiment** continuously and record each call before the outcome is known.
+- Have an **Auditor check every claim**, reproduce every result and veto anything that doesn't hold up.
+
+---
+
+## The team
 
 | Agent | Role |
 |---|---|
@@ -38,13 +74,27 @@ Each agent has one job, and no agent grades its own work.
 | **AV Quant** | Designs and runs walk-forward, holdout and multi-seed studies; computes the statistics |
 | **AV Researcher** | Proposes new hypotheses in a fixed template: signal, source, publication lag, expected sign |
 | **AV Data Engineer** | Downloads public data, pins inputs by sha256, records sources, lags and revisions |
-| **AV Strategist** | Turns model output into daily "no action / buy / sell / rotate" cards with reasons (recommend-only) |
+| **AV Portfolio Strategist** | Turns model output plus the owner's holdings into daily "no action / buy / sell / rotate" cards with reasons (recommend-only) |
 | **AV Auditor** | The skeptic. Reviews plans and code before a run, reproduces results afterwards, and can veto |
-| **AV Tax & Risk** | Lot selection, short- vs long-term timing, drawdown and taxable-event limits |
+| **AV Tax & Risk Officer** | Lot selection, short- vs long-term timing, drawdown and taxable-event limits |
 | **AV Narrative Analyst** | Logs timestamped news and sentiment calls so they can be scored later, never by itself |
 | **AV Portfolio Manager** | Relays the owner's decisions and keeps the live advisory side separate from the research |
 
-Earlier designs also used a Cycle Analyst, an Alt Scout and a Whale Watcher (see `docs/DESIGN.md`).
+---
+
+## The vision
+
+Today Aether Vault is a live advisory desk for one owner. The goal is a **portfolio intelligence
+platform** that anyone can trust, because it shows its work:
+
+1. **Personal.** Connect your own portfolio, read-only, and get recommendations that know what you hold
+   and what a sale would cost you in tax.
+2. **Always on.** Agents that watch markets, wallets, influencers and news every hour, so you don't have to.
+3. **Honest.** Every claim is pre-registered, hashed and audited, and every result is reported with its
+   failures.
+4. **Yours to control.** Nothing trades without your explicit, revocable permission.
+
+---
 
 ## Scientific discipline
 
@@ -68,7 +118,8 @@ The core idea is that **the backtester is the judge**. The process is built to m
 
 ## Honest results: v17 walk-forward (2018-04-01 → 2026-11-28)
 
-Stitched out-of-sample test, 35 calendar quarters, **pre-tax** (US taxes are not modelled):
+Stitched out-of-sample test on real historical market data, 35 calendar quarters, **pre-tax** (US taxes
+are not modelled):
 
 | | USD return | vs BTC | Per year | Max drawdown | Taxable sells per year |
 |---|---|---|---|---|---|
@@ -99,8 +150,14 @@ Earlier result (v5 cycle-only, walk-forward 2019 → 2026-11-26, after-tax): 41.
 BTC buy-and-hold, with a smaller drawdown. Adding alt rotation made it worse (28.3% a year, about 218
 trades). See [`examples/v5_results/`](examples/v5_results/).
 
+---
+
 ## Roadmap
 
+> **Everything in this section is planned, not built.** The one overlap is the self-improvement loop in
+> Phase 1: its schedule is pre-registered, and its first quarterly run is planned for early January 2027.
+
+### Phase 1: Model depth and the self-improvement loop
 From the redesign plan ([`docs/redesign/REDESIGN_PLAN_2026-12-07.md`](docs/redesign/REDESIGN_PLAN_2026-12-07.md)):
 
 - **A blended ensemble** of the v5 cycle model, v17, the E3 Coinbase-premium overlay and new factors.
@@ -113,7 +170,8 @@ From the redesign plan ([`docs/redesign/REDESIGN_PLAN_2026-12-07.md`](docs/redes
 - **Exit-rule comparison:** top/reversal-signal exits vs a BTC-below-200-day filter vs whichever comes
   first.
 
-### Self-improvement loop (planned)
+**Self-improvement loop** (the schedule is pre-registered; the first quarterly run is planned for early
+January 2027):
 
 | How often | What happens | May it change anything? |
 |---|---|---|
@@ -126,6 +184,71 @@ From the redesign plan ([`docs/redesign/REDESIGN_PLAN_2026-12-07.md`](docs/redes
 Adding or removing a factor, changing weights, or moving anything from paper to recommend-only use
 always needs a new written plan, the Auditor's review and the owner's OK. Every rerun is logged as a
 trial, and the loop never grades itself.
+
+### Phase 2: Bring-your-own-portfolio
+Anyone connects **their own** exchange or wallet data, **read-only**, and gets recommendations that know
+what they actually hold:
+- holdings-aware cards (what to hold, add, trim or leave alone, given existing positions and open orders);
+- **tax-aware** suggestions: lot selection, short- vs long-term timing, and how many taxable events a
+  change would create;
+- the same Auditor-checked reasoning and plain-language Q&A the owner uses today.
+
+### Phase 3: From research tool to automated execution
+Connect trade accounts so that, **only with the owner's explicit and revocable permission**, an alert can
+be executed automatically:
+- **per-trade limits** on size and frequency;
+- a **kill switch** that stops all automation instantly;
+- the **Auditor gate** before any automated action;
+- a **full audit trail** of every alert, approval and order.
+
+Until the owner opts in, the system stays recommend-only, as it is today.
+
+### Phase 4: A public signal layer
+A scrubbed version of the same daily analysis and alerts, written for the public and posted through a
+**verified project X account** to build a community:
+- **a public track record that can't be edited after the fact:** each public call is hash-timestamped
+  when it is made, and later scoring uses only what was recorded then;
+- public scorecards that show wins and misses side by side.
+
+### Phase 5: Grok API integration
+Bring Grok into the runtime, not just the build process:
+- a **runtime monitoring agent** that reads model outputs and flags drift, anomalies and stale data;
+- a **Grok-powered research agent** that proposes new hypotheses, each written up as a pre-registration
+  for the Auditor to review;
+- **real-time X sentiment and influencer/news ingestion** through the Grok and X APIs, feeding the
+  existing timestamped logs;
+- **natural-language Q&A** over your portfolio and the model's reasoning ("Why did it say hold?");
+- **automated weekly post-mortems** that compare what the model called with what happened;
+- **Grok-generated explainers** that turn audited results into plain-English public posts.
+
+### Phase 6: Expanded influencer and whale intelligence
+- **Accuracy-scored leaderboards** of influencers and wallets, built only from calls logged before the
+  outcome was known;
+- **mirror-signal testing:** does copying a top wallet or a top influencer beat BTC and cash after costs?
+- Signals graduate from weight 0 only by passing a pre-registered admission test.
+
+### Phase 7: Broader reach
+- **Multi-asset expansion:** apply the same pre-registered, audited process to other asset classes the
+  team already tracks, such as stocks.
+- **A community-validated ensemble:** let the community propose factors and pre-register tests, with
+  every proposal scored on the public, hash-timestamped track record and admitted only by the Auditor's
+  rules.
+
+---
+
+## Why Ultra matters
+
+The team of agents is **compute-hungry**. Every new idea needs a pre-registration, an Auditor review,
+frozen code, a run and a results review, and about 47,000 variants have already been tried. The owner
+**uses up the current subscription's weekly allocation in a few days**, especially during development and
+testing, and has to ration agent time.
+
+**Grok Ultra would let the agents run continuous research, auditing and monitoring without rationing:**
+more parallel hypothesis tests, deeper audits, uninterrupted hourly monitoring, and faster progress on
+the roadmap. The project has been in development for nearly a year and is **now running live**. More
+capacity is what lets it become much more.
+
+---
 
 ## Repository layout
 
@@ -143,19 +266,14 @@ examples/market_brief/  public-market-only daily brief sample
 examples/v5_results/    v5 walk-forward summary on public data
 ```
 
+The live services (hourly monitor, whale watch, influencer logging, portfolio connection and report
+delivery) run in the private system and are not part of this public copy.
+
 ## Quick start
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-
-# Tests run on a synthetic fixture (random seeded data); no market data needed
-python3 -m unittest tests.test_wf_v1_ac tests.test_wf_v1_core tests.test_wf_v1_identity \
-  tests.test_wf_v1_lags tests.test_wf_v1_loader_o tests.test_wf_v1_truncation \
-  tests.test_wf_v1_unknown_dates tests.test_wf_v1_d3 tests.test_guards_a3_fixes \
-  tests.test_guards_citation tests.test_guards_dsr tests.test_guards_gate \
-  tests.test_guards_ledger tests.test_lookahead tests.test_lookahead_v5 \
-  tests.test_lookahead_v6 tests.test_audit_v5
 
 # Optional: fetch public market data for the v5 cycle model
 bash scripts/fetch_public_data.sh
@@ -200,18 +318,6 @@ governance manifest (see [`scripts/DATA.md`](scripts/DATA.md)).
 
 This is a sanitized public copy. Portfolio files, account data, alert logs, emails and personal
 details were removed. Owner names are replaced with "the owner". See [`SECURITY.md`](SECURITY.md).
-
-## Why more Grok capacity helps
-
-The research loop is limited by how many careful agent-hours it can run:
-- Each new idea needs a written pre-registration, an Auditor review, frozen code, a run and a results
-  review.
-- About 47,000 variants have already been tried, so every new idea has to clear a high luck bar, and
-  testing it properly takes many runs.
-- Forward tracking, weekly scorecards, the quarterly refit and daily data checks all run continuously.
-
-More Grok capacity means more parallel research, auditing and data work, run with the same discipline,
-without cutting the review steps that keep the results honest.
 
 ## Disclaimer
 
