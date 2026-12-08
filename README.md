@@ -85,7 +85,6 @@ owner's email and phone**. It is recommend-only: **an alert never places, cancel
 | 💰 **Add funds for BTC** (`ADD_FUNDS_BUY_BTC`) | The v5 BTC cycle Bottom score reaches its buy-back threshold |
 | 🔺 **Cycle top trim** (`TRIM_CYCLE_TOP`) | The v5 BTC cycle Top score reaches its first sell tier |
 | 🎈 **Blow-off top trim** (`TRIM_BLOWOFF`) | A held coin is at least 2.5× its 100-day average, RSI is 80 or more, and sentiment is hot |
-| 🔓 **SOL staking heads-up / restake** (`UNSTAKE_HEADS_UP`, `RESTAKE_CONSIDER`) | SOL approaches a blow-off trim, giving notice ahead of the unstaking wait; or that heat fades for 7 days and some SOL is still liquid |
 
 The cycle and setup alerts use persistence rules so noise doesn't page anyone: re-alerts for the same
 coin and condition are suppressed for **14 days**, and the condition must be false for **72 straight
