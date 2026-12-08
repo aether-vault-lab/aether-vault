@@ -41,7 +41,8 @@ one exception: its schedule is pre-registered, and its first quarterly run is pl
 |---|---|
 | 🤖 **A team of ~9 specialized Grok Bot agents** | Coordinator, Quant, Researcher, Data Engineer, Auditor (with a veto), Portfolio Strategist, Tax & Risk Officer, Narrative Analyst and Portfolio Manager. They coordinate around the clock, each has one job, and no agent grades its own work |
 | 💬 **Conversational portfolio desk** | The owner asks plain-language questions any time and gets answers grounded in the model's data and audit trail |
-| ⏱️ **Hourly live monitor on real hourly market data** | Every hour it pulls real hourly candles from public exchange APIs for hundreds of Coinbase-listed tokens, scores them, and writes an hourly card with buy, sell and watch alerts |
+| ⏱️ **Hourly live monitor on real hourly market data** | Every hour it pulls real hourly candles from public exchange APIs for hundreds of Coinbase-listed tokens, scores them, and writes an hourly card |
+| 🚨 **Live alerts, every hour** | When an hourly check finds a crash drop, a buy rung touched, a strong buy setup, a cycle top or bottom, or a blow-off top, an alert with a plain-English reason goes straight to the owner's email and phone. Recommend-only: an alert never places a trade ([details](#live-alerts-the-desk-watches-the-market-every-hour)) |
 | 📬 **Daily advisory reports and weekly scorecards** | A daily advisory report and a weekly scorecard (graded calls vs BTC and cash) go to the owner |
 | 🔗 **Read-only connection to the owner's exchange portfolio** | A read-only holdings snapshot makes recommendations holdings-aware (what is held, staked, or already committed to open orders). Recommend-only: it never places, cancels or changes orders and never moves funds |
 | 🧪 **Walk-forward research engine on real historical data, 2018–2026** | Settings are re-picked each quarter using only earlier data and stitched into one out-of-sample path, with pre-registration, frozen code and Auditor sign-off |
@@ -63,6 +64,59 @@ runs on **real historical market data from 2018 to 2026**. The synthetic data in
   history later.
 - Track **news and sentiment** continuously and record each call before the outcome is known.
 - Have an **Auditor check every claim**, reproduce every result and veto anything that doesn't hold up.
+
+---
+
+## Live alerts: the desk watches the market every hour
+
+**Markets move at 3 AM. The desk doesn't sleep.** A long-running hourly process (a check at minute 5
+of every hour) pulls real hourly candles for hundreds of Coinbase-listed tokens, scores every coin,
+and checks a fixed set of alert conditions. When a condition is met, the alert goes **straight to the
+owner's email and phone**. It is recommend-only: **an alert never places, cancels or changes a trade.**
+
+### What is checked every hour
+
+| Alert | Fires when |
+|---|---|
+| 📉 **Crash drop** (`CRASH_DROP`) | BTC or a held coin is down **8% or more** over the trailing 24 hours on hourly candles (**12% or more** is marked severe). It skips the persistence wait, so a crash alerts right away |
+| 🎯 **Buy rung touched** (`LADDER_TOUCH`) | The hour's low trades through a suggested limit-bid rung from the latest daily ladder |
+| 🛑 **Ladder cancelled** (`LADDER_CANCEL`) | A completed daily close prints below that ladder's invalidation price |
+| 🟢 **Strong buy setup** (`STRONG_BUY_SETUP`) | An actionable coin scores **70 or more** and is liquid, at least 180 days old and not over-extended, **and** the condition held in at least 12 of the last 24 hourly candles. A red flag from the fundamentals/news layer can veto it |
+| 💰 **Add funds for BTC** (`ADD_FUNDS_BUY_BTC`) | The v5 BTC cycle Bottom score reaches its buy-back threshold |
+| 🔺 **Cycle top trim** (`TRIM_CYCLE_TOP`) | The v5 BTC cycle Top score reaches its first sell tier |
+| 🎈 **Blow-off top trim** (`TRIM_BLOWOFF`) | A held coin is at least 2.5× its 100-day average, RSI is 80 or more, and sentiment is hot |
+| 🔓 **SOL staking heads-up / restake** (`UNSTAKE_HEADS_UP`, `RESTAKE_CONSIDER`) | SOL approaches a blow-off trim, giving notice ahead of the unstaking wait; or that heat fades for 7 days and some SOL is still liquid |
+
+The cycle and setup alerts use persistence rules so noise doesn't page anyone: re-alerts for the same
+coin and condition are suppressed for **14 days**, and the condition must be false for **72 straight
+hours** before it can alert again. Long-term breakdowns and coins outside the actionable tier appear on
+the hourly card as **watch lines only**, never as alerts. The alert logic is labelled *untested decision
+support*.
+
+### What an alert contains
+
+- **Bottom line:** what happened, in plain English.
+- **What fired:** the exact condition and level.
+- **Price structure:** trend, moving averages and stretch.
+- **Peers, BTC and cash:** a small comparison table, so no call is judged alone.
+- **Backdrop and risks:** the BTC cycle model, Fear & Greed, funding, and the macro gate.
+- **Source links** for the market data used, and for red flags, so the owner can check them.
+- A **"Recommend-only. No order was placed."** line.
+
+Example (fictional): [`examples/alerts/alert_EXAMPLE.md`](examples/alerts/alert_EXAMPLE.md).
+
+### How alerts reach the owner
+
+Each new alert is posted once, with a signature, to a delivery routine that sends it to **the owner's
+email and phone**. Failed deliveries are queued and retried the next hour, and every alert is logged.
+If the monitor missed a run (a gap of more than 2 hours), the card and any alerts carry a missed-run
+note, and stale data inputs are flagged on the card.
+
+The team also writes a **daily advisory report** and a **weekly scorecard** for the owner, which grade
+past calls against BTC and cash.
+
+*Planned, not built:* alerts that can execute trades automatically, and only with the owner's explicit,
+revocable permission ([Roadmap, Phase 3](#phase-3-from-research-tool-to-automated-execution)).
 
 ---
 
